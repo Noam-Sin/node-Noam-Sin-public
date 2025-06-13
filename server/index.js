@@ -63,3 +63,35 @@ app.post('/tasks', validateTask, (req, res, next) => {
       next(err);
     });
 });
+
+app.put('/tasks/:id', validateTask, (req, res, next) => {
+  fs.readFile(DATA_PATH, 'utf-8')
+    .then(data => {
+      let tasks = [];
+      try {
+        tasks = JSON.parse(data);
+      } catch (e) {
+        return res.status(500).json({ error: 'Failed to read task data.' });
+      }
+
+      const task = tasks.find(t => t.id === req.params.id);
+      if (!task) {
+        return res.status(404).json({ error: 'Task not found.' });
+      }
+
+      // update task
+      const { title, description, status } = req.body;
+      task.title = title.trim();
+      task.description = description ? description.trim() : '';
+      task.status = status;
+      task.updatedAt = new Date().toISOString();
+
+      return fs.writeFile(DATA_PATH, JSON.stringify(tasks, null, 2))
+        .then(() => {
+          res.json(task);
+        });
+    })
+    .catch(err => {
+      next(err);
+    });
+});
