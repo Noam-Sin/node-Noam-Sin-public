@@ -6,13 +6,5 @@
     "status": "pending",
     "createdAt": "2025-06-03T01:24:23.016Z",
     "updatedAt": "2025-06-03T01:24:23.016Z"
-  },
-  {
-    "id": "72400f17-a58f-45aa-a1a2-3f8eb00affcd",
-    "title": "Hello",
-    "description": "new test",
-    "status": "in-progress",
-    "createdAt": "2025-06-13T13:36:24.116Z",
-    "updatedAt": "2025-06-13T14:34:53.265Z"
   }
 ]

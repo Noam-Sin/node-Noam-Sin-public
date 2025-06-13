@@ -95,3 +95,35 @@ app.put('/tasks/:id', validateTask, (req, res, next) => {
       next(err);
     });
 });
+
+app.delete('/tasks/:id', (req, res, next) => {
+  fs.readFile(DATA_PATH, 'utf-8')
+    .then(data => {
+      let tasks = [];
+      try {
+        tasks = JSON.parse(data);
+      } catch (e) {
+        return res.status(500).json({ error: 'Failed to read task data.' });
+      }
+      const task = tasks.find(t => t.id === req.params.id);
+      if (!task) {
+        return res.status(404).json({ error: 'Task not found.' });
+      }
+
+      //deleting task
+      const ogLength = tasks.length;
+      tasks = tasks.filter(t => t.id !== req.params.id); //trying to delete tasks
+
+      //chaecks if task was found and deleted: if the kengh after deleting is the same -> there was no tasks found to delete
+      if (tasks.length === ogLength){
+        return res.status(404).json({error: 'Task not found'})
+      }
+      return fs.writeFile(DATA_PATH,JSON.stringify(tasks,null,2))
+      .then(() => {
+        res.json({ message: 'Task deleted successfully.'})
+      });
+    })
+    .catch(err => {
+      next(err);
+    });
+});
